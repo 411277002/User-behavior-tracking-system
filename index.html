@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>使用者行為追蹤系統</title>
+    <link rel="stylesheet" href="team003.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 使用者行為追蹤系統</h1>
+            <p class="subtitle">記錄並分析使用者互動行為</p>
+            <div class="controls">
+                <button class="btn btn-success" id="startTracking">▶️ 開始追蹤</button>
+                <button class="btn btn-warning" id="pauseTracking">⏸️ 暫停追蹤</button>
+                <button class="btn btn-primary" id="exportData">💾 匯出資料</button>
+                <button class="btn btn-danger" id="clearData">🗑️ 清除資料</button>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <div class="card">
+                <h2>📊 即時統計</h2>
+                <div class="stats-grid">
+                    <div class="stat-item"><div class="stat-number" id="totalEvents">0</div><div class="stat-label">總事件數</div></div>
+                    <div class="stat-item"><div class="stat-number" id="clickCount">0</div><div class="stat-label">點擊次數</div></div>
+                    <div class="stat-item"><div class="stat-number" id="inputCount">0</div><div class="stat-label">輸入次數</div></div>
+                    <div class="stat-item"><div class="stat-number" id="scrollCount">0</div><div class="stat-label">滾動次數</div></div>
+                </div>
+            </div>
+            <div class="card">
+                <h2>📈 事件類型分佈</h2>
+                <canvas id="eventChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📋 事件詳細列表</h2>
+            <div class="filter-controls">
+                <select id="eventTypeFilter">
+                    <option value="all">所有類型</option>
+                    <option value="click">點擊 (Click)</option>
+                    <option value="input">輸入 (Input)</option>
+                    <option value="scroll">滾動 (Scroll)</option>
+                </select>
+                <select id="sortOrder">
+                    <option value="desc">最新在前</option>
+                    <option value="asc">最舊在前</option>
+                </select>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="event-table">
+                    <thead><tr><th>序號</th><th>事件類型</th><th>目標元素</th><th>時間</th><th>詳細資訊</th></tr></thead>
+                    <tbody id="eventTableBody"><tr><td colspan="5" class="empty-state">暫無追蹤資料,請開始操作頁面</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎬 使用者路徑還原模擬器</h2>
+            <div class="playback-controls">
+                <button class="btn btn-primary" id="playPath">▶️ 播放</button>
+                <button class="btn btn-warning" id="pausePath">⏸️ 暫停</button>
+                <button class="btn btn-danger" id="resetPath">⏹️ 重置</button>
+                <div class="playback-bar" id="playbackBar"><div class="playback-progress" id="playbackProgress"></div></div>
+                <span id="playbackTime">0 / 0</span>
+            </div>
+            <div class="playback-info" id="playbackInfo">準備播放使用者互動歷程...</div>
+        </div>
+
+        <div class="demo-section">
+            <h2>🧪 互動測試區域</h2>
+            <div class="demo-items">
+                <button class="demo-button" id="testButton">
+                    <span style="font-size: 24px;">🎯</span>
+                    <div>
+                        <h3 style="margin: 10px 0 5px 0;">測試按鈕</h3>
+                        <p style="margin: 0; font-size: 13px; opacity: 0.9;">點擊我試試</p>
+                    </div>
+                </button>
+                <a href="https://www.example.com" class="demo-link" id="testLink" target="_blank">
+                    <span style="font-size: 24px;">🔗</span>
+                    <div>
+                        <h3 style="margin: 10px 0 5px 0;">外部連結</h3>
+                        <p style="margin: 0; font-size: 13px; opacity: 0.9;">前往範例網站</p>
+                    </div>
+                </a>
+                <div class="demo-card" id="card1">
+                    <span style="font-size: 24px;">📱</span>
+                    <div>
+                        <h3 style="margin: 10px 0 5px 0;">互動卡片</h3>
+                        <p style="margin: 0; font-size: 13px; opacity: 0.9;">點擊測試</p>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 20px;">
+                <label style="font-weight: bold; color: #333;">📝 輸入測試</label>
+                <input type="text" class="demo-input" id="testInput1" placeholder="請輸入文字...">
+                <input type="text" class="demo-input" id="testInput2" placeholder="再試試這個輸入框...">
+            </div>
+            <div style="margin-top: 20px;">
+                <label style="font-weight: bold; color: #333;">📜 滾動測試區域</label>
+                <div class="scroll-demo" id="scrollDemo">
+                    <div class="scroll-content"><h3>向下滾動測試</h3><p style="margin-top: 300px;">繼續滾動...</p><p style="margin-top: 300px;">已經到底了!</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="team003.js"></script>
+    <script src="chart.umd.js"></script>
+</body>
+</html>
